@@ -1,11 +1,12 @@
 # CLAUDE.md
 
-Experiments for Jirka Mayer's final PhD thesis journal paper (likely IJDAR). Every experiment trains the Zeus OMR model on some data. The root `README.md` describes the four experiment families, each with a doc in `docs/`:
+Experiments for Jirka Mayer's final PhD thesis journal paper (likely IJDAR). Every experiment trains the Zeus OMR model on some data. The root `README.md` describes the five experiment families, each with a doc in `docs/`:
 
 - `zod`: solo Zeus pre-trained on Dolores ([docs/solo-zeus-on-dolores.md](docs/solo-zeus-on-dolores.md))
 - `ayce`: "all you can eat", all the data, lowest possible OmniOMR test SER ([docs/ayce.md](docs/ayce.md))
 - `smc`: measures the effect of Smashcima synthetic training data ([docs/smashcima.md](docs/smashcima.md), sketchy and condensed; it also covers experiment naming and fine-tuning)
 - `lm`: "language model", born-digital Dolores only vs. OLiMPiC only, to measure the effect of musical content ([docs/language-model.md](docs/language-model.md))
+- `smc-dol`: `smc` with 0 to 724 Dolores train pages, to find how many annotated pages make Smashcima obsolete ([docs/smashcima-dolores.md](docs/smashcima-dolores.md))
 
 How every dataset is built: [docs/prepare-datasets.md](docs/prepare-datasets.md).
 

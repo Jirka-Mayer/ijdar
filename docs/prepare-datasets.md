@@ -184,3 +184,23 @@ for glyphs in gmpp gomni gboth; do
     done
 done
 ```
+
+
+## Dolores page subsets
+
+Used by the `smc-dol-...` experiments ([smashcima-dolores.md](smashcima-dolores.md)). These commands create `samples.train-{100,200,500}p.txt` (nested random subsets of Dolores train pages, fixed seed) and their pickles, for plain, rendered and Smashcima Dolores.
+
+Requirements: `dolores` and `dolores-smc-gboth` must be present.
+
+```bash
+python3 scripts/dolores_page_subsets.py datasets/dolores datasets/dolores-smc-gboth
+
+for n in 100 200 500; do
+    zeus pickle datasets/dolores/samples.train-${n}p.txt
+    zeus pickle --image-suffix '_rendered' --benevolent datasets/dolores/samples.train-${n}p.txt
+    for copy in 1 2; do
+        zeus pickle --image-suffix "_copy$copy" --benevolent \
+            datasets/dolores-smc-gboth/samples.train-${n}p.txt
+    done
+done
+```

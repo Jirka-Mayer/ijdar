@@ -51,6 +51,8 @@ smcnod-gboth-s2
 smcnod-nosmash-withomni
 smcnod-gboth-s1-withomni
 smcnod-gboth-s2-withomni
+
+# dolores page subsets (smc-dol-{0,100,200,500,724}p-...), see smashcima-dolores.md
 ```
 
 Solo-staff only, `solo26` zeus architecture. Only train portions of datasets for training.

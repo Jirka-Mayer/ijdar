@@ -50,6 +50,13 @@ We train a `solo26` Zeus on born-digital Dolores only and on born-digital OLiMPi
 [Learn more about this experiment here](docs/language-model.md)
 
 
+### Smashcima vs. Dolores - How many annotated pages make Smashcima obsolete
+
+We train a `solo26` Zeus on progressively more Dolores pages (0, 100, 200, 500, all 724), with and without Smashcima, to find how many annotated handwritten pages one needs before Smashcima stops helping.
+
+[Learn more about this experiment here](docs/smashcima-dolores.md)
+
+
 ### AYCE - All you can eat
 
 We take all the data we have and train a `solo26` Zeus on it to see how low we can get the SER on the OmniOMR test set.
