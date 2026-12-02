@@ -43,6 +43,13 @@ We train a `solo26` Zeus on progressively more smashcima samples to see how it c
 [Learn more about this experiment here](docs/smashcima.md)
 
 
+### Language model - Effect of musical content
+
+We train a `solo26` Zeus on born-digital Dolores only and on born-digital OLiMPiC only, to see how much the complexity of the music in training data matters when visual style is held fixed.
+
+[Learn more about this experiment here](docs/language-model.md)
+
+
 ### AYCE - All you can eat
 
 We take all the data we have and train a `solo26` Zeus on it to see how low we can get the SER on the OmniOMR test set.
