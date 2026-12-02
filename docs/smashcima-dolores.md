@@ -84,14 +84,16 @@ Pages are sampled from all of Dolores, so even 100 pages cover many writers. Som
 
 Numbers per subset, in samples:
 
-| Subset | Pages | Dolores | Dolores Rendered | Dolores Smashcima (per copy) |
+| Subset | Pages | Dolores | Dolores Rendered | Dolores Smashcima `copy1` + `copy2` |
 | --- | --- | --- | --- | --- |
-| `100p` | 100 | **`910`** | **`866`** | `871`? |
-| `200p` | 200 | **`1801`** | **`1731`** | `1723`? |
-| `500p` | 500 | **`4602`** | **`4406`** | `4403`? |
-| `724p` | 692 | **`6294`** | **`6031`** | **`6022`** (average over copies) |
+| `100p` | 100 | **`910`** | **`866`** | **`872`** + **`870`** = `1742` |
+| `200p` | 200 | **`1801`** | **`1731`** | **`1742`** + **`1739`** = `3481` |
+| `500p` | 500 | **`4602`** | **`4406`** | **`4397`** + **`4395`** = `8792` |
+| `724p` | 692 | **`6294`** | **`6031`** | **`6032`** + **`6034`** = `12066` |
 
-The bold Dolores and Dolores Rendered numbers are exact: they are the line counts of the subset files and the existing `_rendered.png` images, which give exactly the 6294 and 6031 pickle sizes for the full split. The Dolores Smashcima subset sizes are estimated as `ceil(dolores_samples * 6022 / 6294)`, because the Smashcima datasets exist only on the cluster. Verify them with `scripts/count_pickle_samples.py` once the subsets are pickled. An error of a few samples changes the epoch count by at most 1.
+All numbers are pickle sizes reported by `scripts/count_pickle_samples.py` on the cluster.
+
+> **Note:** For `724p`, [smashcima.md](smashcima.md) uses `12044` Dolores Smashcima samples (2x the average over all 8 copies). Here we use the exact `copy1` + `copy2` count `12066`. The epoch counts come out the same (112 and 108).
 
 The other datasets are unchanged: OLiMPiC Synthetic **`22036`**, OLiMPiC Smashcima **`21019`**, OmniOMR **`695`**, OmniOMR Rendered **`693`**, OmniOMR Smashcima **`660`** per copy.
 
@@ -136,15 +138,15 @@ samples in epoch: 22036+866+910+21019+1742 = 46573
 epochs = 162
 
 EPOCHS: smc-dol-200p-gboth-s1
-samples in epoch: 22036+1731+1801+21019+3446 = 50033
-epochs = 151
+samples in epoch: 22036+1731+1801+21019+3481 = 50068
+epochs = 150
 
 EPOCHS: smc-dol-500p-gboth-s1
-samples in epoch: 22036+4406+4602+21019+8806 = 60869
+samples in epoch: 22036+4406+4602+21019+8792 = 60855
 epochs = 124
 
 EPOCHS: smc-dol-724p-gboth-s1
-samples in epoch: 22036+6031+6294+21019+12044 = 67424
+samples in epoch: 22036+6031+6294+21019+12066 = 67446
 epochs = 112
 ```
 
@@ -180,15 +182,15 @@ samples in epoch: 22036+866+693+910+695+21019+1742+1320 = 49281
 epochs = 153
 
 EPOCHS: smc-dol-200p-gboth-s1-withomni
-samples in epoch: 22036+1731+693+1801+695+21019+3446+1320 = 52741
+samples in epoch: 22036+1731+693+1801+695+21019+3481+1320 = 52776
 epochs = 143
 
 EPOCHS: smc-dol-500p-gboth-s1-withomni
-samples in epoch: 22036+4406+693+4602+695+21019+8806+1320 = 63577
+samples in epoch: 22036+4406+693+4602+695+21019+8792+1320 = 63563
 epochs = 119
 
 EPOCHS: smc-dol-724p-gboth-s1-withomni
-samples in epoch: 22036+6031+693+6294+695+21019+12044+1320 = 70132
+samples in epoch: 22036+6031+693+6294+695+21019+12066+1320 = 70154
 epochs = 108
 ```
 
